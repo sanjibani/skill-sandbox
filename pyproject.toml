@@ -1,0 +1,106 @@
+[project]
+name = "skill-sandbox"
+dynamic = ["version"]
+description = "Safe local runtime for Claude Skills — validates SKILL.md + runs scripts/ in a sandboxed subprocess (no network by default, wall-time + memory limits, JSONL audit log)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Sanjibani Choudhury", email = "schoudhury1991@gmail.com" },
+]
+keywords = ["claude", "skills", "sandbox", "skill-md", "security", "agent", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+
+# Stdlib-only by design — the sandbox is a security primitive; pulling in
+# httpx / requests / etc. would defeat the point.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sanjibani/skill-sandbox"
+Issues = "https://github.com/sanjibani/skill-sandbox/issues"
+Changelog = "https://github.com/sanjibani/skill-sandbox/blob/main/CHANGELOG.md"
+"paid-skills" = "https://github.com/sanjibani/paid-skills"
+"mcp-services" = "https://sanjibani.github.io/mcp-services/"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10.0",
+    "coverage>=7.5.0",
+]
+
+[project.scripts]
+skill-sandbox = "skill_sandbox.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/skill_sandbox/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skill_sandbox"]
+include = ["src/skill_sandbox/py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["src/skill_sandbox"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "DTZ", "T20", "PT", "Q", "RET", "SIM", "TID", "ARG", "PTH", "ERA", "PL", "RUF"]
+ignore = [
+    "PLR0913",  # too-many-args
+    "PLR2004",  # magic-value-comparison
+    "PLR0911",  # too-many-return-statements
+    "PLR0912",  # too-many-branches
+    "PLR0915",  # too-many-statements
+    "PLC0415",  # local import — used in fallback paths
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR0913", "ARG", "PTH", "T20", "PLR0912", "PLR0915", "S603", "S607"]
+"src/skill_sandbox/cli.py" = ["T201"]  # print() is the whole point of a CLI
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+files = ["src/skill_sandbox", "tests"]

@@ -151,6 +151,7 @@ MIT.
 ## See also
 
 - [paid-skills](https://github.com/sanjibani/paid-skills) — monetization runtime (composes with skill-sandbox)
+- [sanjibani/mcp-skills-pack](https://github.com/sanjibani/mcp-skills-pack) — 5 ready-to-use Skills that teach Claude the operational best practices of working with MCP servers (auth, error decoding, tool routing, schema discovery, rate-limit handling)
 - [Anthropic Skills spec](https://github.com/anthropics/skills)
 - [agentskills.io](https://agentskills.io)
 - [sanjibani/mcp-services](https://sanjibani.github.io/mcp-services/) — custom MCP server engagements
